@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { requireAuth, requireAdmin } from "../middleware/auth.js";
+import { getSeason, newSeason, setWeek, createTournament, listTournaments } from "../controllers/adminController.js";
+const r = Router();
+r.use(requireAuth, requireAdmin);
+r.get("/season", getSeason);
+r.post("/season/new", newSeason);
+r.post("/season/week", setWeek);
+r.post("/tournaments", createTournament);
+r.get("/tournaments", listTournaments);
+export default r;
