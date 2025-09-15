@@ -2,14 +2,14 @@ import React, { useRef } from "react";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 
 const games = [
-  { id: "bugSmasher", icon: "🐛", title: "Bug Smasher", subtitle: "Squash the bugs!" },
+  { id: "trainBrain", icon: "🧬", title: "Train The Brain", subtitle: "Visual memory!" },
   { id: "memory",     icon: "🧠", title: "Memory Match", subtitle: "Test your memory!" },
-  { id: "sudoku",     icon: "🔢", title: "Sudoku Master", subtitle: "Number puzzle!" },
-  { id: "tictactoe",  icon: "❌", title: "Tic Tac Toe",   subtitle: "Classic strategy!" },
+  { id: "bugSmasher", icon: "🐛", title: "Bug Smasher",    subtitle: "Squash the bugs!" },
   { id: "typeRacer",  icon: "⌨️", title: "TypeRacer",     subtitle: "Race the bot!" },
-  { id: "mathSprint", icon: "➗", title: "Math Sprint",    subtitle: "Solve fast!" },
+  { id: "tictactoe",  icon: "❌", title: "Tic Tac Toe",   subtitle: "Classic strategy!" },
+  { id: "sudoku",     icon: "🔢", title: "Sudoku Master",  subtitle: "Number puzzle!" },
   { id: "wordScram",  icon: "🧩", title: "Word Scramble", subtitle: "Unscramble words!" },
-  { id: "snake",      icon: "🐍", title: "QA Snake",      subtitle: "Eat bugs, grow QA!" },
+  { id: "mathSprint", icon: "➗", title: "Math Sprint",    subtitle: "Solve fast!" },
 ];
 
 export default function GameSelector({ selected, onSelect, openAuth }) {

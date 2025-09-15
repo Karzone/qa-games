@@ -1,4 +1,4 @@
-    * {
+* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -196,25 +196,7 @@
             cursor: pointer;
         }
 
-        /* Transient season flash banner */
-        .season-flash {
-            margin-top: 8px;
-            padding: 10px 18px;
-            border-radius: 14px;
-            background: linear-gradient(135deg,#ffd70055,#ffae0088);
-            color: #fff;
-            font-weight: 600;
-            text-align: center;
-            animation: flashFade 4s ease forwards;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-            backdrop-filter: blur(6px);
-        }
-        @keyframes flashFade {
-            0% { opacity: 0; transform: translateY(-6px) scale(.95); }
-            8% { opacity: 1; transform: translateY(0) scale(1); }
-            85% { opacity: 1; }
-            100% { opacity: 0; transform: translateY(-4px) scale(.98); }
-        }
+    /* (season-flash styles removed – transient flashing banner deprecated) */
 
         /* Layout the title nicely */
         h1.app-title {
@@ -437,57 +419,53 @@
         }
 
         .game-card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 18px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
+            transition: transform 0.28s, box-shadow 0.28s, background 0.28s, border-color 0.28s;
+            backdrop-filter: blur(4px); /* reduced blur */
             position: relative;
             overflow: hidden;
+            box-shadow: 0 6px 14px -6px rgba(0,0,0,0.35); /* lighter persistent shadow */
         }
 
-        .game-card::after {
-            content: '✨';
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            animation: sparkle 2s infinite;
-        }
+        /* Removed sparkle pseudo-element for performance */
+        .game-card::after { display: none; }
 
         .game-card:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 12px 26px -10px rgba(0,0,0,0.45);
+            background: rgba(255, 255, 255, 0.16);
+            will-change: transform; /* only on hover */
         }
 
         .game-card.active {
-            background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(76, 175, 80, 0.5));
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.18), rgba(76, 175, 80, 0.35));
             border: 2px solid #4CAF50;
-            animation: pulse 1s infinite;
+            /* removed continuous pulse animation */
         }
 
         .game-icon {
-            font-size: 3.5em;
+            font-size: 2.9em; /* reduced from 3.5em to trim layout + paint cost */
             margin-bottom: 10px;
-            transition: transform 0.3s;
+            transition: transform 0.25s;
         }
 
         .game-card:hover .game-icon {
-            transform: rotate(10deg) scale(1.2);
+            transform: rotate(8deg) scale(1.12); /* slightly gentler scaling */
         }
 
         /* Game Container */
         .game-container {
             max-width: 1000px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 20px;
             padding: 20px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(4px); /* reduced blur */
             display: none;
-            animation: bounceIn 0.5s;
         }
 
         .game-container.active {
@@ -893,3 +871,38 @@
         border:none; background:transparent; color:white; outline:none;
         }
         #chatSendBtn { padding:10px 18px; border-radius:22px; }
+
+        /* Rainbow Title Animation */
+        .rainbow-title {
+          background: linear-gradient(90deg,#ff0059,#ff8a00,#ffe600,#3ddc97,#0099ff,#7f00ff,#ff0059);
+          background-size: 400% 100%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: rainbowShift 6s linear infinite;
+          font-weight: 700;
+        }
+        @keyframes rainbowShift {
+          0% { background-position: 0% 50%; }
+          100% { background-position: 100% 50%; }
+        }
+
+        /* High-specificity override for rainbow title (placed at end to beat earlier gradient) */
+h1.app-title .title-text.rainbow-title {
+  background: linear-gradient(90deg,
+    #ff004d 0%,
+    #ff8a00 12%,
+    #ffef00 25%,
+    #33d17a 37%,
+    #00a2ff 50%,
+    #0061ff 62%,
+    #7a00ff 74%,
+    #ff00d4 87%,
+    #ff004d 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: rainbowShift 5s linear infinite !important;
+}

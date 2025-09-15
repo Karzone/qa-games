@@ -13,7 +13,7 @@ import TicTacToe from "./components/Games/TicTacToe.jsx";
 import TypeRacer from "./components/Games/TypeRacer.jsx";
 import MathSprint from "./components/Games/MathSprint.jsx";
 import WordScramble from "./components/Games/WordScramble.jsx";
-import Snake from "./components/Games/Snake.jsx";
+import TrainTheBrain from "./components/Games/TrainTheBrain.jsx";
 
 import QAToolsHub from "./components/QATools/QAToolsHub.jsx";
 import LoginGate from "./components/Auth/LoginGate.jsx";
@@ -36,7 +36,7 @@ function GamesSection({ selected, setSelected, openAuth }) {
         {selected === "typeRacer" && <TypeRacer />}
         {selected === "mathSprint" && <MathSprint />}
         {selected === "wordScram" && <WordScramble />}
-  {selected === "snake" && <Snake />}
+        {selected === "trainBrain" && <TrainTheBrain />}
       </div>
     </div>
   );
@@ -46,15 +46,8 @@ export default function App() {
   const { user, justLoggedOut, clearJustLoggedOut } = useAuth(); // safe now because provider wraps App in index.jsx
   const [section, setSection] = useState("games");
   const [selectedGame, setSelectedGame] = useState(null);
-  const [flashSeason, setFlashSeason] = useState(false);
-  const FLASH_DURATION = 4000; // ms
-
   function handleSetSection(next){
     setSection(next);
-    if (next === 'games') {
-      setFlashSeason(true);
-      setTimeout(() => setFlashSeason(false), FLASH_DURATION);
-    }
   }
 
   const [authOpen, setAuthOpen] = useState(false);
@@ -76,7 +69,7 @@ export default function App() {
     <>
       <BackgroundAura />
       <div style={{position:'relative', zIndex:1}}>
-        <Header flashBanner={flashSeason} />
+  <Header />
         <Navigation section={section} setSection={handleSetSection} />
         <UserMenu openAuth={openAuth} />
 
